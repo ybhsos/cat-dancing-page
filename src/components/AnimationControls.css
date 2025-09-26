@@ -1,0 +1,146 @@
+.animation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.control-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-button {
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-button.primary {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  color: white;
+}
+
+.control-button.primary.start {
+  background: linear-gradient(45deg, #48dbfb, #0abde3);
+}
+
+.control-button.primary.stop {
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+}
+
+.control-button.secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.control-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.status-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.status-light.active {
+  background: #2ed573;
+  box-shadow: 0 0 10px #2ed573;
+  animation: pulse 2s infinite;
+}
+
+.status-light.inactive {
+  background: #747d8c;
+  box-shadow: 0 0 5px rgba(116, 125, 140, 0.5);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-text {
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 키보드 네비게이션 지원 */
+.control-button:focus {
+  outline: 2px solid #feca57;
+  outline-offset: 2px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .animation-controls {
+    padding: 0.8rem;
+    gap: 1rem;
+  }
+
+  .control-button.primary {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .control-button.secondary {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .secondary-controls {
+    gap: 0.3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .secondary-controls {
+    flex-direction: row;
+  }
+}
